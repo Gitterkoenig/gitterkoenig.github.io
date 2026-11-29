@@ -65,6 +65,13 @@
   .btn:active { transform: translateY(1px); }
   .btn.ghost { background: #23232b; color: var(--text); border: 1px solid var(--line2); }
   .btn.small { height: 40px; padding: 0 14px; font-size: 14px; border-radius: 11px; }
+  /* Knopf zur Hilfe-Seite (29.11.) */
+  .helpBtn { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 12px; height: 48px; border-radius: 13px; background: rgba(11,11,13,.55); border: 2px solid var(--orange); color: var(--orange2); font: 800 16px var(--body); letter-spacing: .3px; text-decoration: none; }
+  .helpBtn:active { transform: translateY(1px); }
+  .helpCard { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 14px; background: rgba(255,122,26,.10); border: 1px solid rgba(255,122,26,.45); color: var(--text); text-decoration: none; margin-bottom: 10px; }
+  .helpCard b { font: 400 21px/1.1 var(--head); letter-spacing: .5px; display: block; }
+  .helpCard span { color: #d4d4da; font-size: 14px; }
+  .helpCard .go { margin-left: auto; flex: none; color: var(--orange); font: 800 22px var(--body); }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
   .chip { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 999px; background: #22222a; border: 1px solid var(--line2); color: var(--text); font: 600 14px var(--body); cursor: pointer; }
   .chip small { color: var(--muted); font-weight: 600; }
@@ -358,6 +365,7 @@
         <button class="btn" type="submit">Zelle zeigen</button>
       </form>
       <div class="chips" id="recent"></div>
+      <a class="helpBtn" href="hilfe.html">❓ So funktioniert's</a>
     </div>
 
     <a class="wa" href="https://whatsapp.com/channel/0029VbEgmqf4o7qE9rlr9U0A" target="_blank" rel="noopener">
@@ -423,6 +431,7 @@
   <!-- So geht's -->
   <section id="v-regeln" class="view">
     <h2>So geht's</h2>
+    <a class="helpCard" href="hilfe.html"><span style="font-size:30px">❓</span><div><b>Die ganze Anleitung</b><span>Alle Chat-Befehle, Stufen, Spiele und Fragen – einfach erklärt.</span></div><span class="go">→</span></a>
     <div class="steps">
       <div class="step"><div><b>Komm in den LIVE</b><p>Gitterkönig läuft im TikTok-LIVE von <a href="https://www.tiktok.com/@gitterkoenig" target="_blank" rel="noopener">@gitterkoenig</a>. Momo, der Knast-Boss, führt dich durch den Block.</p></div></div>
       <div class="step"><div><b>Mitmachen = eigene Zelle</b><p>Wer im LIVE mitmacht, zieht ein – mit seinem Namen über der Tür. Schreiben musst du dafür nichts.</p></div></div>
@@ -488,6 +497,8 @@
   const ready = (async () => { if (/github\.io$/.test(location.hostname)) { try { const r = await fetch('adresse.json', { cache: 'no-store' }); API = (await r.json()).api || '' } catch (_) {} } })()
   ready.then(() => { const z = document.getElementById('zTop'); if (z && API) z.href = API + '/zeitung' })
   const get = async (p) => { await ready; const r = await fetch(API + p, { cache: 'no-store' }); if (!r.ok) throw new Error(r.status); return r.json() }
+  // anonymer Besucherzähler (29.11.): nur „Seite geöffnet / gesucht / Zelle angesehen“, nie der gesuchte Name
+  const ping = s => { if (location.protocol === 'file:') return; ready.then(() => fetch(API + '/ping?seite=' + s, { cache: 'no-store', credentials: 'omit', keepalive: true })).catch(() => {}) }
 
   // ------------------------------------------------------------ Zelle als Bild (je Stufe gezeichnet)
   const BLOCKC = { D: '#b8bec6', C: '#ff9a3c', B: '#ff4b4b', A: '#ffd84a' }
@@ -557,6 +568,7 @@
     document.querySelectorAll('nav.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === t))
     document.title = t === 'flucht' ? 'GITTERKÖNIG – Flucht-Nacht' : 'GITTERKÖNIG – Meine Zelle'
     if (t === 'zelle') loadZelle(); if (t === 'rang') loadRang(); if (t === 'stufen') loadStufen(); if (t === 'uebersicht') loadInfo(); if (t === 'flucht') loadFlucht()
+    if (t === 'zelle' && me) ping('ansicht')
     window.scrollTo(0, 0)
   }
   document.querySelectorAll('nav.tabs button').forEach(b => b.addEventListener('click', () => { location.hash = b.dataset.tab }))
@@ -567,7 +579,7 @@
   function remember (n) { me = n; store.set('gk-name', n); const r = JSON.parse(store.get('gk-recent') || '[]').filter(x => x.toLowerCase() !== n.toLowerCase()); r.unshift(n); store.set('gk-recent', JSON.stringify(r.slice(0, 4))); recent() }
   function recent () { let r = []; try { r = JSON.parse(store.get('gk-recent') || '[]') } catch (_) {} $('recent').innerHTML = r.map(n => `<button class="chip" data-name="${esc(n)}">@${esc(n)}</button>`).join('') }
   document.addEventListener('click', e => { const c = e.target.closest('[data-name]'); if (c) { e.preventDefault(); go(c.dataset.name) } })
-  document.querySelectorAll('form[data-go]').forEach(f => f.addEventListener('submit', e => { e.preventDefault(); const q = f.q.value.trim().replace(/^@/, ''); if (q) go(q) }))
+  document.querySelectorAll('form[data-go]').forEach(f => f.addEventListener('submit', e => { e.preventDefault(); const q = f.q.value.trim().replace(/^@/, ''); if (q) { ping('suche'); go(q) } }))
   // (22.11. 22:25, sein Wort: „da steht Jakob und ich kann da nichts ändern … dass das auch wirklich raus bleibt“:
   //  das Feld wird nur noch beim Laden der Seite und bei einer neuen Suche gefüllt, nie mehr beim Auffrischen.
   //  Wer es leert, vergisst den gemerkten Namen – auch nach dem Neuladen bleibt es leer.)
@@ -579,7 +591,7 @@
     const box = $('zelleBox'); delete box.dataset.for; lastCard = null; meCell = null; meCellFor = ''
     box.innerHTML = '<div class="note">Gib oben deinen TikTok-Namen ein – ohne @, so wie er in deinem Profil steht.</div>'
   })
-  function go (name) { me = name; $('qZelle').value = name; urlName(name); if (location.hash !== '#zelle') location.hash = 'zelle'; else loadZelle() }
+  function go (name) { me = name; $('qZelle').value = name; urlName(name); if (location.hash !== '#zelle') location.hash = 'zelle'; else { ping('ansicht'); loadZelle() } }
 
   // ------------------------------------------------------------ Übersicht
   async function loadInfo () {
@@ -1058,6 +1070,7 @@
   const first = location.hash.slice(1)
   if (new URLSearchParams(location.search).get('name') && !first) location.hash = 'zelle'
   show(first || (new URLSearchParams(location.search).get('name') ? 'zelle' : 'uebersicht'))
+  ping('start')
   setInterval(() => { if (document.hidden) return; if (tab === 'uebersicht') loadInfo(); else if (tab === 'zelle') loadZelle(); else if (tab === 'rang') loadRang(); else if (tab === 'flucht') loadFlucht() }, 4000)
   setInterval(() => { if (!document.hidden) fnTick() }, 1000) // (Countdown bis 22 Uhr)
   if (tab !== 'uebersicht' && tab !== 'flucht') loadFlucht() // (Punkt an „Flucht“ in der Leiste)
