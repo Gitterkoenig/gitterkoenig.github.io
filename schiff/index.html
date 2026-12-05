@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1724">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self' https://*.trycloudflare.com; img-src 'self' data: https://*.trycloudflare.com; base-uri 'none'; form-action 'none'">
+<title>Meine Kabine · Knastschiff</title>
+<link rel="icon" href="data:,">
+<!-- KNASTSCHIFF – „Meine Kabine“ + Kleiderschrank (Neubau P8, 05.12.2026). Eine Datei, nichts wird von fremden Servern geladen
+     (keine Schriften, keine Bibliotheken). Zahlen kommen von website\gitterkoenig-seite.mjs (/api/…), Figuren von /figur/<code>.png.
+     Reiter: Kabine · Schrank · Bord · Liste (Adresse #kabine … #liste). Nie Coins, Likes oder Geschenke. -->
+<style>
+:root{
+  --nacht:#0b1724;--stahl:#12263a;--stahl2:#183149;--linie:rgba(255,255,255,.09);--text:#e9eff6;--leise:#93a7bc;
+  --blau:#2f7cf6;--blau2:#1b5fd1;--gelb:#ffd23d;--gelb2:#e0ae12;--rot:#e2373c;--gruen:#2fbf71;--emaille:#f3f0e7;--tinte:#13202e;
+  --kopf:"Bahnschrift","Roboto Condensed","Avenir Next Condensed","Arial Narrow",sans-serif-condensed,"Segoe UI",sans-serif;
+  --gross:Impact,"Bahnschrift","Roboto Condensed","Arial Narrow","Arial Black",sans-serif;
+  --schrift:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --unten:calc(68px + env(safe-area-inset-bottom,0px));
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--nacht)}
+body{margin:0;color:var(--text);font:16px/1.45 var(--schrift);min-height:100vh;-webkit-font-smoothing:antialiased;
+  background:radial-gradient(120% 60% at 50% -10%,#1d3b5c 0,rgba(29,59,92,0) 60%),linear-gradient(180deg,#0e1d2d 0,#0b1724 420px)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px calc(var(--unten) + 28px)}
+.band{height:8px;background:repeating-linear-gradient(135deg,var(--gelb) 0 14px,#111 14px 28px)}
+
+/* Kopf */
+header{display:flex;align-items:center;gap:10px;padding:16px 0 6px}
+.schiffchen{flex:0 0 54px;height:26px}
+.marke{flex:1;min-width:0;line-height:1}
+.marke small{display:block;font:700 11px/1 var(--kopf);letter-spacing:2.2px;text-transform:uppercase;color:var(--leise);margin-bottom:5px}
+.marke b{display:block;font:400 clamp(21px,6.6vw,31px)/.92 var(--gross);letter-spacing:1.2px;color:#fff;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.marke em{display:block;font:italic 600 13px/1 var(--schrift);color:var(--gelb);margin-top:5px}
+.live{flex:0 0 auto;font:700 12px/1 var(--kopf);letter-spacing:1.2px;text-transform:uppercase;padding:8px 10px;border-radius:999px;background:rgba(255,255,255,.07);color:var(--leise);white-space:nowrap}
+.live.an{background:var(--rot);color:#fff}
+.live.an::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#fff;margin-right:7px;vertical-align:1px;animation:puls 1.4s infinite}
+@keyframes puls{50%{opacity:.25}}
+.wellen{position:relative;height:16px;overflow:hidden;margin:6px 0 14px;opacity:.85}
+.wellen svg{position:absolute;left:0;top:0;width:200%;height:16px;animation:wogen 9s linear infinite}
+@keyframes wogen{to{transform:translateX(-50%)}}
+
+/* Karten */
+.karte{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.03));border:1px solid var(--linie);border-radius:20px;padding:18px;margin-top:14px;position:relative;overflow:hidden}
+.titel{margin:0 0 12px;font:700 12px/1 var(--kopf);letter-spacing:2.4px;text-transform:uppercase;color:var(--gelb);display:flex;align-items:center;gap:8px}
+.titel::before{content:"";width:14px;height:6px;background:repeating-linear-gradient(135deg,var(--gelb) 0 3px,transparent 3px 6px)}
+.titel.zwei{align-items:flex-start}.titel.zwei::before{flex:none;margin-top:5px}.titel.zwei span{min-width:0;overflow-wrap:anywhere;line-height:1.35}
+.leise{color:var(--leise);font-size:15px}
+.knopf{border:0;border-radius:14px;background:var(--blau);color:#fff;font:700 15px/1 var(--kopf);letter-spacing:1.6px;text-transform:uppercase;padding:15px 16px;white-space:nowrap;box-shadow:0 4px 0 var(--blau2)}
+.knopf:active{transform:translateY(2px);box-shadow:0 2px 0 var(--blau2)}
+.knopf.gelb{background:linear-gradient(180deg,#ffdd55,#f5c21b);color:#221a00;box-shadow:0 4px 0 var(--gelb2)}
+.knopf.gelb:active{box-shadow:0 2px 0 var(--gelb2)}
+.knopf.grau{background:rgba(255,255,255,.08);box-shadow:none;color:var(--text)}
+.knopf:disabled{background:rgba(255,255,255,.08);color:#7d8fa3;box-shadow:none;cursor:default;transform:none}
+.voll{width:100%;margin-top:14px}
+.link{border:0;background:none;color:var(--leise);font-size:14px;text-decoration:underline;padding:10px 4px;display:block;margin:6px auto 0}
+
+/* Suche */
+.held{text-align:center;padding:22px 18px}
+.held h1{margin:4px 0 6px;font:400 30px/1.02 var(--gross);letter-spacing:1px;text-transform:uppercase}
+.held p{margin:0 auto 16px;max-width:340px;color:var(--leise);font-size:15px}
+.suche{display:flex;gap:8px;background:#fff;border-radius:16px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.35);text-align:left}
+.suche input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--tinte);padding:10px 8px 10px 12px;font-size:17px;font-weight:600}
+.suche input::placeholder{color:#97a3b1;font-weight:500}
+.suche .knopf{padding:14px 15px;box-shadow:none}
+.zahlen{display:flex;gap:10px;margin-top:14px}
+.zahl{flex:1;background:rgba(255,255,255,.05);border:1px solid var(--linie);border-radius:16px;padding:13px 14px}
+.zahl b{display:block;font:400 30px/1 var(--gross);letter-spacing:.5px;color:#fff}
+.zahl span{font-size:13px;color:var(--leise)}
+.vorschlag{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;border:0;background:rgba(255,255,255,.07);border-radius:12px;padding:12px;margin-top:8px;font-weight:700;color:var(--text)}
+.vorschlag small{font-weight:500;color:var(--leise);white-space:nowrap}
+
+/* Leer / Funkstille */
+.leer{text-align:center;padding:26px 18px 24px}
+.leer svg{width:150px;height:auto;display:block;margin:0 auto 10px}
+.leer h2{margin:0 0 6px;font:400 26px/1.05 var(--gross);letter-spacing:.8px;text-transform:uppercase}
+.leer p{margin:0 auto;max-width:330px;color:var(--leise)}
+.funk .welle{animation:funken 1.6s ease-in-out infinite}
+.funk .welle:nth-of-type(2){animation-delay:.25s}.funk .welle:nth-of-type(3){animation-delay:.5s}
+@keyframes funken{0%,100%{opacity:.15}50%{opacity:1}}
+
+/* Kabinen-Akte */
+.akte{padding:0}
+.akte .oben{display:flex;align-items:center;gap:14px;padding:16px 16px 0}
+.schild{flex:0 0 auto;position:relative;border-radius:12px;padding:9px 18px 7px;box-shadow:inset 0 0 0 3px #d6d0c1,0 6px 16px rgba(0,0,0,.35);text-align:center;min-width:116px;
+  background:radial-gradient(circle at 10px 10px,#aaa290 2.6px,transparent 3.2px),radial-gradient(circle at calc(100% - 10px) 10px,#aaa290 2.6px,transparent 3.2px),radial-gradient(circle at 10px calc(100% - 10px),#aaa290 2.6px,transparent 3.2px),radial-gradient(circle at calc(100% - 10px) calc(100% - 10px),#aaa290 2.6px,transparent 3.2px),linear-gradient(180deg,#fbf9f3,var(--emaille))}
+.schild small{display:block;font:700 10px/1 var(--kopf);letter-spacing:2.6px;text-transform:uppercase;color:#7a7364}
+.schild b{display:block;font:400 50px/1 var(--gross);letter-spacing:1px;color:var(--rot);margin-top:2px}
+.schild.ohne b{color:#a9a192;font-size:40px;padding:4px 0}
+.lage{flex:1;min-width:0;font-size:14px;color:var(--leise);line-height:1.35}
+.lage b{display:block;font:700 17px/1.15 var(--kopf);letter-spacing:.6px;color:#fff;text-transform:uppercase}
+.raum{position:relative;margin:14px 16px 0;height:250px;border-radius:16px;overflow:hidden;
+  background:radial-gradient(60% 55% at 50% 38%,rgba(255,255,255,.07),rgba(255,255,255,0) 70%),repeating-linear-gradient(90deg,#1a2f45 0 58px,#162a3f 58px 60px),#172b40}
+.raum .bullauge{position:absolute;left:50%;top:14%;width:150px;height:150px;margin-left:-75px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#8fd3ff 0,#3d8fd6 45%,#1c4f86 100%);box-shadow:inset 0 0 0 10px #8b98a6,inset 0 0 0 13px #5d6a78,0 0 0 4px rgba(0,0,0,.25)}
+.raum .bullauge::after{content:"";position:absolute;left:0;right:0;bottom:22%;height:30%;background:linear-gradient(180deg,#1b6fb3,#0f477c);clip-path:polygon(0 30%,15% 15%,30% 32%,46% 14%,62% 30%,78% 15%,100% 28%,100% 100%,0 100%)}
+.raum .boden{position:absolute;left:0;right:0;bottom:0;height:26%;background:linear-gradient(180deg,#24384d,#1a2a3b)}
+.wer{padding:14px 16px 0}
+.wer .name{font:700 25px/1.08 var(--kopf);letter-spacing:.4px;overflow-wrap:anywhere;color:#fff}
+.wer .nick{color:var(--leise);font-size:14px;margin-top:2px;overflow-wrap:anywhere}
+.stufe{margin:14px 16px 0}
+.stufe .zeile{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px;color:var(--leise)}
+.stufe .zeile b{font:700 18px/1.1 var(--kopf);letter-spacing:.5px;color:#fff}
+.stufe .zeile span{white-space:nowrap}
+.balken{height:12px;border-radius:999px;background:rgba(255,255,255,.08);margin-top:8px;overflow:hidden}
+.balken i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--gelb),#ffb020);min-width:8px;transition:width .8s ease}
+.marken{display:flex;gap:8px;flex-wrap:wrap;margin:12px 16px 0}
+.marke2{font-size:13px;font-weight:600;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.08);color:#c7d4e2}
+.marke2.gelb{background:var(--gelb);color:#231b00}
+.pass{margin:16px 16px 0;padding-top:14px;border-top:1px dashed rgba(255,255,255,.14)}
+.pass h3{margin:0 0 10px;font:700 12px/1 var(--kopf);letter-spacing:2.2px;text-transform:uppercase;color:var(--leise)}
+.stempel{display:flex;gap:10px;flex-wrap:wrap}
+.st{width:76px;height:76px;border-radius:50%;border:3px double rgba(226,55,60,.8);color:#ff8a8d;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-8deg);text-align:center;line-height:1.05}
+.st:nth-child(even){transform:rotate(6deg);border-color:rgba(47,124,246,.85);color:#8cb8ff}
+.st i{font-style:normal;font-size:22px}
+.st b{font:700 10px/1.05 var(--kopf);letter-spacing:.8px;text-transform:uppercase;max-width:62px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.st small{font:700 9px/1 var(--kopf);opacity:.8}
+.st b.k{font-size:8px;letter-spacing:0}
+.akte .unten{padding:4px 16px 18px}
+
+/* Figur (3D aus dem 64×64-Bild, nur CSS) */
+.buehne{position:absolute;inset:0;perspective:900px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.buehne.zieh{cursor:grab}.buehne.zieh:active{cursor:grabbing}
+.schatten{position:absolute;left:50%;bottom:11%;width:120px;height:18px;margin-left:-60px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.45),rgba(0,0,0,0))}
+.wipp{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;animation:atmen 3.4s ease-in-out infinite}
+@keyframes atmen{50%{transform:translateY(-3px)}}
+.fig{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d;transform:rotateX(-8deg) rotateY(var(--ry,-28deg))}
+.ka{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d}
+.fl{position:absolute;left:0;top:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.fl b,.sp{display:block;width:100%;height:100%;background-image:var(--tex);background-repeat:no-repeat;image-rendering:pixelated;image-rendering:crisp-edges}
+.mini{position:relative;display:block;margin:0 auto}
+.mini .sp{position:absolute}
+.hinweis-dreh{position:absolute;left:0;right:0;bottom:10px;text-align:center;font:700 11px/1 var(--kopf);letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.55);pointer-events:none}
+
+/* Kleiderschrank */
+.spind{position:relative;height:330px;border-radius:16px;overflow:hidden;margin-top:4px;
+  background:radial-gradient(70% 60% at 50% 40%,rgba(255,210,61,.10),rgba(255,210,61,0) 70%),linear-gradient(180deg,#203a55,#152a3e)}
+.spind .wipp{top:53%}
+.spind .boden{position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(180deg,#2a4058,#1b2c3e)}
+.dreher{position:absolute;top:50%;width:44px;height:44px;margin-top:-22px;border-radius:50%;border:0;background:rgba(0,0,0,.35);color:#fff;font-size:20px;line-height:44px;padding:0;z-index:2}
+.dreher.l{left:10px}.dreher.r{right:10px}
+.zufall{position:absolute;right:10px;top:10px;z-index:2;border:0;border-radius:999px;background:rgba(0,0,0,.35);color:#fff;font:700 12px/1 var(--kopf);letter-spacing:1.4px;text-transform:uppercase;padding:9px 12px}
+.gruppe{margin-top:18px}
+.gruppe h3{margin:0 0 9px;font:700 12px/1 var(--kopf);letter-spacing:2.2px;text-transform:uppercase;color:var(--leise)}
+.gesichter{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.wahl{border:2px solid transparent;background:rgba(255,255,255,.07);border-radius:12px;padding:6px 0;position:relative;display:grid;place-items:center;color:var(--text)}
+.wahl.an{border-color:var(--gelb);background:rgba(255,210,61,.14)}
+.wahl .mini{pointer-events:none}
+.kleider{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.kleider .wahl{padding:10px 2px 9px;text-align:center}
+.kleider .wahl span{display:block;margin-top:7px;font:700 11px/1.1 var(--kopf);letter-spacing:.5px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.wahl.zu{cursor:default;background:rgba(255,255,255,.04)}
+.wahl.zu .mini{filter:grayscale(1) brightness(.6) opacity(.55)}
+.wahl.zu span{color:#71849a}
+.schloss{position:absolute;left:50%;top:36%;transform:translate(-50%,-50%);white-space:nowrap;font:700 11px/1 var(--kopf);letter-spacing:.8px;text-transform:uppercase;background:#0b1724;border:1px solid rgba(255,255,255,.18);color:#fff;padding:6px 8px;border-radius:999px}
+.pop{animation:pop .42s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+.code{margin-top:16px;border-radius:18px;background:#0a1420;border:1px solid var(--linie);padding:18px 16px;text-align:center}
+.code small{display:block;font:700 12px/1 var(--kopf);letter-spacing:2px;text-transform:uppercase;color:var(--gelb)}
+.code .zeichen{margin:12px 0 8px;font:400 46px/1 var(--gross);letter-spacing:3px;color:#fff}
+.code .zeichen span{color:var(--gelb)}
+.code p{margin:0;font-size:14px;color:#b7c6d6}
+.code .uhr{margin-top:8px;font-size:13px;color:#7f93a8}
+.code .knopf{margin-top:12px}
+.lage2{margin-top:14px;padding:11px 12px;border-radius:12px;background:rgba(255,255,255,.05);font-size:14px;font-weight:600;display:flex;align-items:center;gap:10px;text-align:left}
+.lage2 .dreh{flex:0 0 18px;height:18px;border-radius:50%;border:3px solid rgba(255,255,255,.2);border-top-color:var(--gelb);animation:rund 1s linear infinite}
+@keyframes rund{to{transform:rotate(360deg)}}
+.lage2.fehler{background:rgba(226,55,60,.16);color:#ffb3b5}
+.lage2.fehler::before{content:"!";flex:0 0 22px;height:22px;border-radius:50%;background:var(--rot);color:#fff;display:grid;place-items:center;font-weight:800}
+.fertig{margin-top:16px;border-radius:18px;background:linear-gradient(180deg,#1f8f55,#17713f);padding:20px 16px;text-align:center}
+.fertig b{display:block;font:400 36px/1 var(--gross);letter-spacing:1.5px;text-transform:uppercase}
+.fertig p{margin:8px 0 0;font-size:14px;color:#d8f5e5}
+.fertig .knopf{margin-top:14px}
+.hinweis{margin:12px 2px 0;font-size:14px;color:var(--leise)}
+
+/* Bord */
+.reise{text-align:center}
+.reise .flagge{font-size:46px;line-height:1}
+.reise h2{margin:6px 0 2px;font:400 30px/1.05 var(--gross);letter-spacing:1px;text-transform:uppercase}
+.reise .phase{font:700 13px/1 var(--kopf);letter-spacing:2px;text-transform:uppercase;color:var(--gelb)}
+.fahrt{position:relative;height:14px;border-radius:999px;background:rgba(255,255,255,.08);margin:22px 4px 6px}
+.fahrt i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#2f7cf6,#5fb4ff)}
+.fahrt em{position:absolute;top:-17px;font-size:22px;font-style:normal;transform:translateX(-50%)}
+.fahrt .ziel{position:absolute;right:-4px;top:-20px;font-size:22px}
+.fahrt-text{display:flex;justify-content:space-between;font-size:14px;color:var(--leise)}
+.opt{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--linie)}
+.opt:first-of-type{border-top:0}
+.opt i{font-style:normal;font-size:22px;flex:0 0 28px;text-align:center}
+.opt b{flex:0 0 auto;min-width:96px;font:700 15px/1 var(--kopf);letter-spacing:.5px;text-transform:uppercase}
+.opt .b2{flex:1;height:8px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
+.opt .b2 span{display:block;height:100%;background:var(--gelb);border-radius:999px}
+.mit{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--linie)}
+.mit:first-of-type{border-top:0}
+.mit i{font-style:normal;font-size:28px;flex:0 0 36px;text-align:center}
+.mit b{display:block;font:700 16px/1.1 var(--kopf);letter-spacing:.5px;text-transform:uppercase}
+.mit small{color:var(--leise);font-size:13px}
+.tafel{margin-top:6px;border-radius:14px;background:linear-gradient(180deg,#5a3d22,#45301b);padding:14px;box-shadow:inset 0 0 0 3px #7a5631}
+.tafel h3{margin:0 0 10px;text-align:center;font:400 22px/1 var(--gross);letter-spacing:1.5px;color:#ffe7b0;text-transform:uppercase}
+.tafel .namen{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.tafel .namen span{font:700 13px/1 var(--kopf);color:#fff3d6;background:rgba(0,0,0,.22);padding:6px 9px;border-radius:8px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bruecke{display:flex;gap:14px;align-items:center}
+.bruecke .raum2{position:relative;flex:0 0 104px;height:150px;border-radius:14px;overflow:hidden;background:linear-gradient(180deg,#203a55,#152a3e)}
+.bruecke .daten{flex:1;min-width:0}
+.bruecke .daten b{display:block;font:700 21px/1.1 var(--kopf);overflow-wrap:anywhere}
+.bruecke .daten small{display:block;color:var(--leise);font-size:14px;margin-top:4px}
+
+/* Liste */
+.podest{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:8px;align-items:end;margin-top:6px}
+.pl{text-align:center;min-width:0}
+.pl .bild{position:relative;width:64px;height:64px;margin:0 auto;border-radius:50%;overflow:hidden;background:#1e3550;box-shadow:0 0 0 3px #c0c8d2}
+.pl.p1 .bild{width:80px;height:80px;box-shadow:0 0 0 4px var(--gelb)}
+.pl.p3 .bild{box-shadow:0 0 0 3px #c98a4b}
+.pl .bild img{width:100%;height:100%;object-fit:cover;display:block}
+.pl .bild .mini{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.pl .nr{display:inline-block;margin-top:-12px;position:relative;width:26px;height:26px;border-radius:50%;background:#c0c8d2;color:#13202e;font:800 14px/26px var(--kopf)}
+.pl.p1 .nr{background:var(--gelb)}.pl.p3 .nr{background:#c98a4b}
+.pl b{display:block;font:700 14px/1.15 var(--kopf);margin-top:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pl small{display:block;font-size:12px;color:var(--leise)}
+.pl .sockel{margin-top:8px;border-radius:10px 10px 0 0;background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.03))}
+.pl.p1 .sockel{height:46px}.pl.p2 .sockel{height:30px}.pl.p3 .sockel{height:20px}
+.reihe{display:flex;align-items:center;gap:11px;padding:9px 0;border-top:1px solid var(--linie)}
+.reihe:first-child{border-top:0}
+.reihe .nr{flex:0 0 26px;font:800 18px/1 var(--kopf);color:var(--leise);text-align:center}
+.reihe .kb{flex:0 0 34px;border-radius:8px;overflow:hidden}
+.reihe .wer2{flex:1;min-width:0}
+.reihe .wer2 b{display:block;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.reihe .wer2 small{display:block;color:var(--leise);font-size:13px}
+.reihe .kab{flex:0 0 auto;font:400 19px/1 var(--gross);color:var(--rot);background:var(--emaille);border-radius:6px;padding:4px 6px 3px;min-width:44px;text-align:center}
+.reihe.ich{background:rgba(255,210,61,.12);margin:0 -10px;padding-left:10px;padding-right:10px;border-radius:12px;border-top-color:transparent}
+.punkte{text-align:center;color:var(--leise);padding:4px 0;letter-spacing:4px}
+.neu{padding:9px 0;border-top:1px solid var(--linie);font-size:14.5px}
+.neu:first-of-type{border-top:0}
+.neu b{color:#fff;overflow-wrap:anywhere}
+.neu small{color:var(--leise);margin-left:6px;white-space:nowrap}
+
+/* Reiter unten */
+nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(9,19,30,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:0 0 env(safe-area-inset-bottom,0px)}
+nav::before{content:"";display:block;height:4px;background:repeating-linear-gradient(135deg,var(--gelb) 0 10px,#111 10px 20px)}
+nav .reiter{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+nav button{border:0;background:none;color:#7f93a8;padding:9px 0 10px;display:flex;flex-direction:column;align-items:center;gap:4px;font:700 11px/1 var(--kopf);letter-spacing:1.4px;text-transform:uppercase;position:relative}
+nav button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+nav button.an{color:#fff}
+nav button.an::after{content:"";position:absolute;left:28%;right:28%;top:0;height:3px;border-radius:0 0 3px 3px;background:var(--gelb)}
+footer{margin-top:26px;text-align:center;font-size:13px;color:#6f8399}
+footer a{color:var(--gelb)}
+@media (max-width:359px){.wrap{padding-left:12px;padding-right:12px}.marke b{font-size:26px}.schild b{font-size:42px}.code .zeichen{font-size:38px}.schloss{font-size:10px;padding:5px 6px}.opt b{min-width:80px}}
+@media (min-width:700px){.raum{height:290px}.spind{height:380px}}
+@media (prefers-reduced-motion:reduce){.wipp,.wellen svg,.live.an::before,.pop,.funk .welle{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="band"></div>
+<div class="wrap">
+  <header>
+    <svg class="schiffchen" viewBox="0 0 128 60" aria-hidden="true">
+      <rect x="58" y="6" width="9" height="13" rx="1" fill="#2f4c69"/><rect x="58" y="6" width="9" height="3" fill="#e2373c"/>
+      <rect x="28" y="18" width="62" height="18" rx="3" fill="#2b4b6b"/>
+      <g fill="#0b1724"><rect x="34" y="22" width="10" height="9" rx="1"/><rect x="50" y="22" width="10" height="9" rx="1"/><rect x="66" y="22" width="10" height="9" rx="1"/></g>
+      <g stroke="#93a7bc" stroke-width="1.4"><path d="M37.3 22v9M40.6 22v9M53.3 22v9M56.6 22v9M69.3 22v9M72.6 22v9"/></g>
+      <rect x="80" y="12" width="6" height="6" rx="1.5" fill="#2f7cf6"/>
+      <path d="M4 36h120l-14 18H18z" fill="#1c3954"/><path d="M8 40h112l-2 3H10z" fill="#ffd23d"/>
+    </svg>
+    <div class="marke"><small>Das Gefängnisboot</small><b id="spielName">Knastschiff</b><em id="gastgeber"></em></div>
+    <div class="live" id="live">Im Hafen</div>
+  </header>
+  <div class="wellen" aria-hidden="true"><svg viewBox="0 0 800 16" preserveAspectRatio="none"><path d="M0 8c25 0 25-6 50-6s25 6 50 6 25-6 50-6 25 6 50 6 25-6 50-6 25 6 50 6 25-6 50-6 25 6 50 6 25-6 50-6 25 6 50 6 25-6 50-6 25 6 50 6 25-6 50-6 25 6 50 6 25-6 50-6 25 6 50 6" fill="none" stroke="#2f7cf6" stroke-width="2.2" stroke-linecap="round"/><path d="M0 13c25 0 25-4 50-4s25 4 50 4 25-4 50-4 25 4 50 4 25-4 50-4 25 4 50 4 25-4 50-4 25 4 50 4 25-4 50-4 25 4 50 4 25-4 50-4 25 4 50 4 25-4 50-4 25 4 50 4 25-4 50-4 25 4 50 4" fill="none" stroke="#1c3954" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+
+  <main id="inhalt" aria-live="polite"></main>
+  <footer>Knastschiff · nur echte Zuschauer aus dem LIVE · <a href="hilfe.html">So geht's</a></footer>
+</div>
+<nav><div class="reiter" role="tablist">
+  <button data-tab="kabine" role="tab"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="9" r="2.6"/><path d="M15.5 15.5h.01"/></svg>Kabine</button>
+  <button data-tab="schrank" role="tab"><svg viewBox="0 0 24 24"><path d="M12 7.5a2 2 0 1 1 2-2c0 1-2 1.3-2 2.8v.7"/><path d="M12 9 3 15.5c-.8.6-.4 1.5.5 1.5h17c.9 0 1.3-.9.5-1.5z"/></svg>Schrank</button>
+  <button data-tab="bord" role="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M12 7v14M7 10h10M4.5 13.5A7.5 7.5 0 0 0 12 21a7.5 7.5 0 0 0 7.5-7.5"/></svg>Bord</button>
+  <button data-tab="liste" role="tab"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 5.5 5 5v3M3.6 11.2c.4-.6 2-.6 2 .4 0 .8-2 1.4-2 2.4h2.2M3.7 17h1.8l-1 1.3c.9 0 1.3.4 1.3 1s-1.2 1.2-2.1.5"/></svg>Liste</button>
+</div></nav>
+
+<script>
+(() => {
+  'use strict'
+  const $ = s => document.querySelector(s)
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
+  const store = { get (k) { try { return localStorage.getItem(k) } catch (_) { return null } }, set (k, v) { try { localStorage.setItem(k, v) } catch (_) {} }, del (k) { try { localStorage.removeItem(k) } catch (_) {} } }
+  const par = new URLSearchParams(location.search)
+  const RUHIG = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches
+
+  // Woher die Zahlen kommen: dieselbe Adresse – oder, auf der festen GitHub-Adresse, die Adresse aus adresse.json
+  let API = ''
+  const ready = (async () => { if (/github\.io$/.test(location.hostname)) { try { const r = await fetch('adresse.json', { cache: 'no-store' }); API = (await r.json()).api || '' } catch (_) {} } })()
+  const hol = async pfad => { await ready; const r = await fetch(API + pfad, { cache: 'no-store', credentials: 'omit' }); if (!r.ok) throw new Error('Antwort ' + r.status); return r.json() }
+  const ping = s => { if (location.protocol === 'file:') return; ready.then(() => fetch(API + '/ping?seite=' + s, { cache: 'no-store', credentials: 'omit', keepalive: true })).catch(() => {}) }
+  const bild = code => `url('${API}/figur/${encodeURIComponent(code)}.png')`
+
+  // ---------------------------------------------------------------- Figur aus dem 64×64-Bild (nur CSS)
+  const fleck = (u, v, w, h, s, extra) => `background-size:${64 * s}px ${64 * s}px;background-position:${-u * s}px ${-v * s}px;${extra || ''}`
+  // Kästen: [Breite, Höhe, Tiefe], Mitte [x, y, z], Bild-Ecke [u, v], gespiegelt (linke Seite), Aufmaß (Mützen-Schicht)
+  const TEILE = [
+    [[8, 8, 8], [0, -12, 0], [0, 0], false, 1], [[8, 8, 8], [0, -12, 0], [32, 0], false, 1.13],
+    [[8, 12, 4], [0, -2, 0], [16, 16], false, 1],
+    [[4, 12, 4], [-6, -2, 0], [40, 16], false, 1], [[4, 12, 4], [6, -2, 0], [40, 16], true, 1],
+    [[4, 12, 4], [-2, 10, 0], [0, 16], false, 1], [[4, 12, 4], [2, 10, 0], [0, 16], true, 1]
+  ]
+  function kasten (s, [w, h, d], [x, y, z], [u0, v0], spiegel, mass) {
+    const uv = { oben: [u0 + d, v0, w, d], unten: [u0 + d + w, v0, w, d], rechts: [u0, v0 + d, d, h], vorn: [u0 + d, v0 + d, w, h], links: [u0 + d + w, v0 + d, d, h], hinten: [u0 + d + w + d, v0 + d, w, h] }
+    const fl = (name, dreh, tief, hell) => {
+      const [u, v, fw, fh] = uv[name]
+      return `<i class="fl" style="width:${fw * s}px;height:${fh * s}px;margin:${-fh * s / 2}px 0 0 ${-fw * s / 2}px;transform:${dreh} translateZ(${tief * s / 2}px)"><b style="${fleck(u, v, fw, fh, s, (spiegel ? 'transform:scaleX(-1);' : '') + 'filter:brightness(' + hell + ')')}"></b></i>`
+    }
+    return `<div class="ka" style="transform:translate3d(${x * s}px,${y * s}px,${z * s}px) scale3d(${mass},${mass},${mass})">` +
+      fl('vorn', '', d, 1) + fl('hinten', 'rotateY(180deg)', d, 0.78) +
+      fl(spiegel ? 'rechts' : 'links', 'rotateY(90deg)', w, 0.86) + fl(spiegel ? 'links' : 'rechts', 'rotateY(-90deg)', w, 0.86) +
+      fl('oben', 'rotateX(90deg)', h, 1.06) + fl('unten', 'rotateX(-90deg)', h, 0.6) + '</div>'
+  }
+  const laeufer = new Set() // laufende Dreh-Schleifen (beim Reiter-Wechsel stoppen)
+  /** drehbare Figur; dreht langsam von selbst, bis jemand sie anfasst. → { bild(code), stoss(grad), stop() } */
+  function figur (el, code, s, { ziehen = false, start = -28, tempo = 16 } = {}) {
+    el.classList.toggle('zieh', ziehen)
+    el.insertAdjacentHTML('beforeend', '<div class="schatten"></div><div class="wipp"><div class="fig">' + TEILE.map(t => kasten(s, ...t)).join('') + '</div></div>' + (ziehen ? '<div class="hinweis-dreh">↔ drehen</div>' : ''))
+    const fig = el.querySelector('.fig')
+    fig.style.setProperty('--tex', bild(code))
+    const st = { ry: start, ziel: null, zug: null, schwung: 0, ruheBis: 0, an: true, t: 0 }
+    const setz = () => fig.style.setProperty('--ry', st.ry.toFixed(1) + 'deg')
+    setz()
+    const schritt = t => {
+      if (!st.an) return
+      const dt = st.t ? Math.min(0.05, (t - st.t) / 1000) : 0; st.t = t
+      if (st.zug == null) {
+        if (st.ziel != null) { st.ry += (st.ziel - st.ry) * Math.min(1, dt * 9); if (Math.abs(st.ziel - st.ry) < 0.3) { st.ry = st.ziel; st.ziel = null } }
+        else if (Math.abs(st.schwung) > 2) { st.ry += st.schwung * dt; st.schwung *= Math.pow(0.04, dt) }
+        else if (!RUHIG && performance.now() > st.ruheBis) st.ry += tempo * dt
+        setz()
+      }
+      requestAnimationFrame(schritt)
+    }
+    requestAnimationFrame(schritt)
+    const ctl = { bild: c => fig.style.setProperty('--tex', bild(c)), stoss: g => { st.ziel = (st.ziel ?? st.ry) + g; st.schwung = 0; st.ruheBis = performance.now() + 5000 }, stop: () => { st.an = false; laeufer.delete(ctl) } }
+    laeufer.add(ctl)
+    if (ziehen) {
+      let x0 = 0; let r0 = 0; let lx = 0; let lt = 0
+      el.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; st.zug = e.pointerId; x0 = lx = e.clientX; lt = performance.now(); r0 = st.ry; st.ziel = null; st.schwung = 0; try { el.setPointerCapture(e.pointerId) } catch (_) {} })
+      el.addEventListener('pointermove', e => { if (st.zug !== e.pointerId) return; const now = performance.now(); st.ry = r0 + (e.clientX - x0) * 0.9; const v = (e.clientX - lx) * 0.9 / Math.max(8, now - lt) * 1000; st.schwung = st.schwung * 0.5 + v * 0.5; lx = e.clientX; lt = now; setz() })
+      const los = e => { if (st.zug !== e.pointerId) return; st.zug = null; st.schwung = Math.max(-720, Math.min(720, st.schwung)); st.ruheBis = performance.now() + 5000 }
+      el.addEventListener('pointerup', los); el.addEventListener('pointercancel', los)
+    }
+    return ctl
+  }
+  const alleStopp = () => { for (const c of [...laeufer]) c.stop() }
+  /** flache Figur von vorn (Auswahl-Kacheln) */
+  function mini (code, s) {
+    const t = (u, v, w, h, x, y, flip) => `<i class="sp" style="left:${x * s}px;top:${y * s}px;width:${w * s}px;height:${h * s}px;${fleck(u, v, w, h, s, flip ? 'transform:scaleX(-1);' : '')}"></i>`
+    return `<span class="mini" style="--tex:${bild(code)};width:${16 * s}px;height:${32 * s}px">` + t(8, 8, 8, 8, 4, 0) + t(40, 8, 8, 8, 4, 0) + t(20, 20, 8, 12, 4, 8) + t(44, 20, 4, 12, 0, 8) + t(44, 20, 4, 12, 12, 8, true) + t(4, 20, 4, 12, 4, 20) + t(4, 20, 4, 12, 8, 20, true) + '</span>'
+  }
+  /** nur das Gesicht (mit Mützen-Schicht) */
+  function kopf (code, s) {
+    const t = (u, v) => `<i class="sp" style="left:0;top:0;width:${8 * s}px;height:${8 * s}px;${fleck(u, v, 8, 8, s)}"></i>`
+    return `<span class="mini" style="--tex:${bild(code)};width:${8 * s}px;height:${8 * s}px">` + t(8, 8) + t(40, 8) + '</span>'
+  }
+
+  // ---------------------------------------------------------------- Bausteine
+  const SCHIFF_GROSS = '<svg viewBox="0 0 160 80" aria-hidden="true"><rect x="72" y="8" width="12" height="18" rx="1.5" fill="#2f4c69"/><rect x="72" y="8" width="12" height="4" fill="#e2373c"/><rect x="34" y="24" width="80" height="24" rx="4" fill="#2b4b6b"/><g fill="#0b1724"><rect x="42" y="29" width="13" height="12" rx="1.5"/><rect x="62" y="29" width="13" height="12" rx="1.5"/><rect x="82" y="29" width="13" height="12" rx="1.5"/></g><g stroke="#93a7bc" stroke-width="1.6"><path d="M46.3 29v12M50.6 29v12M66.3 29v12M70.6 29v12M86.3 29v12M90.6 29v12"/></g><rect x="102" y="16" width="8" height="8" rx="2" fill="#2f7cf6"/><path d="M6 48h148l-18 22H24z" fill="#1c3954"/><path d="M11 53h138l-3 4H14z" fill="#ffd23d"/><path d="M0 74c13 0 13-4 27-4s13 4 27 4 13-4 27-4 13 4 27 4 13-4 27-4 13 4 25 4" fill="none" stroke="#2f7cf6" stroke-width="2.5" stroke-linecap="round"/></svg>'
+  const FUNK = '<svg viewBox="0 0 120 70" aria-hidden="true"><rect x="40" y="34" width="40" height="30" rx="5" fill="#2b4b6b"/><circle cx="52" cy="49" r="6" fill="#0b1724"/><rect x="62" y="44" width="12" height="3" rx="1.5" fill="#93a7bc"/><rect x="62" y="51" width="12" height="3" rx="1.5" fill="#93a7bc"/><path d="M60 34V14" stroke="#93a7bc" stroke-width="3" stroke-linecap="round"/><g fill="none" stroke="#ffd23d" stroke-width="3" stroke-linecap="round"><path class="welle" d="M50 10a14 14 0 0 1 20 0"/><path class="welle" d="M44 4a22 22 0 0 1 32 0"/><path class="welle" d="M38-2a30 30 0 0 1 44 0"/></g></svg>'
+  const suchForm = (text = 'Kabine finden') => `<form class="suche" id="suche" autocomplete="off"><input id="q" inputmode="text" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="60" placeholder="@deinname" aria-label="Dein TikTok-Name" value="${esc(S.name)}"><button class="knopf gelb" type="submit">${esc(text)}</button></form>`
+  const zeit = t => { const m = Math.max(0, Math.round((Date.now() - t) / 60000)); return m < 1 ? 'gerade eben' : m < 60 ? 'vor ' + m + ' min' : m < 1440 ? 'vor ' + Math.round(m / 60) + ' h' : 'vor ' + Math.round(m / 1440) + ' Tagen' }
+  const tagKurz = t => /^\d{4}-\d{2}-\d{2}$/.test(t || '') ? t.slice(8, 10) + '.' + t.slice(5, 7) + '.' : ''
+  const nameGr = n => { const l = Array.from(String(n || '')).length; return l <= 14 ? 26 : l <= 18 ? 22 : l <= 24 ? 19 : 16 }
+  /** Name mit Umbruch-Stellen nach Punkt und Unterstrich (lange Namen brechen dort statt mitten im Wort) */
+  const nameUm = n => esc(n).replace(/([._])/g, '$1<wbr>')
+  const funkstille = () => `<div class="karte leer funk">${FUNK}<h2>Funkstille</h2><p>Das Schiff ist gerade nicht zu erreichen – gleich wieder da.</p><button class="knopf voll" id="nochmal" style="max-width:260px">Nochmal versuchen</button></div>`
+  const nochmalKnopf = fn => { const b = $('#nochmal'); if (b) b.onclick = () => { b.disabled = true; b.textContent = 'Funke …'; fn() } }
+
+  // ---------------------------------------------------------------- Zustand
+  const S = { tab: 'kabine', name: '', info: null, kabine: null, schrank: null, wahl: null, code: null, status: null, liste: null }
+  const TABS = ['kabine', 'schrank', 'bord', 'liste']
+  S.name = (par.get('name') || store.get('schiffName') || '').replace(/^@+/, '').slice(0, 60) // (wie der Server: 60)
+
+  function kopfLeiste (l) {
+    if (!l) return
+    const e = $('#live'); e.className = 'live' + (l.on ? ' an' : ''); e.textContent = l.on ? 'Live' + (l.viewers ? ' · ' + l.viewers : '') : 'Im Hafen'
+    $('#spielName').textContent = l.spielName || 'Knastschiff'
+    $('#gastgeber').textContent = !l.ok ? '' : l.gastgeber === 'tarik' ? 'mit Tarik an Bord' : l.gastgeber === 'momo' ? 'mit Momo an Bord' : ''
+  }
+  async function ladeInfo () { const d = await hol('/api/info'); S.info = d; kopfLeiste(d.live); return d }
+
+  function zeige (tab, { push = true } = {}) {
+    if (!TABS.includes(tab)) tab = 'kabine'
+    S.tab = tab
+    document.querySelectorAll('nav button').forEach(b => { const an = b.dataset.tab === tab; b.classList.toggle('an', an); b.setAttribute('aria-selected', an) })
+    if (push && location.hash !== '#' + tab) history.replaceState(null, '', '#' + tab)
+    alleStopp()
+    const box = $('#inhalt')
+    box.innerHTML = '<div class="karte"><div class="leise">Einen Moment …</div></div>'
+    ;({ kabine: malKabine, schrank: malSchrank, bord: malBord, liste: malListe })[tab]().catch(() => { box.innerHTML = funkstille(); nochmalKnopf(() => zeige(tab)) })
+    window.scrollTo({ top: 0, behavior: 'auto' })
+  }
+
+  function suchHaken (danach) {
+    const f = $('#suche'); if (!f) return
+    f.addEventListener('submit', e => {
+      e.preventDefault()
+      const n = $('#q').value.trim().replace(/^@+/, '').slice(0, 60)
+      if (!n) { $('#q').focus(); return }
+      S.name = n; S.kabine = null; S.schrank = null; S.code = null; S.status = null
+      ping('suche'); danach()
+    })
+  }
+
+  // ---------------------------------------------------------------- Reiter KABINE
+  async function malKabine () {
+    const box = $('#inhalt')
+    if (!S.name) return malStart()
+    const r = await hol('/api/zelle?name=' + encodeURIComponent(S.name))
+    if (!r.found) {
+      const v = (r.suggestions || []).filter(x => x.q)
+      box.innerHTML = `<div class="karte"><div class="titel">Nicht an Bord</div><div class="leise">${v.length ? 'Diesen Namen gibt es so nicht. Meinst du:' : 'Diesen Namen finden wir nicht auf der Liste. Schreib ihn genau so wie bei TikTok – oder komm ins LIVE, dann bist du gleich an Bord.'}</div>` +
+        v.map(x => `<button class="vorschlag" data-q="${esc(x.q)}"><span>${esc(x.name)}</span><small>Stufe ${x.level}${x.cell != null ? ' · Kabine ' + x.cell : ''}</small></button>`).join('') +
+        `<div style="margin-top:14px">${suchForm('Suchen')}</div></div>`
+      box.querySelectorAll('.vorschlag').forEach(b => { b.onclick = () => { S.name = b.dataset.q; zeige('kabine') } })
+      suchHaken(() => zeige('kabine'))
+      return
+    }
+    const p = r.p; S.kabine = p
+    if (p.q) { S.name = p.q; store.set('schiffName', p.q) }
+    ping('ansicht')
+    const proz = p.next ? Math.round(p.next.frac * 100) : 100
+    const marken = []
+    if (p.where === 'throne') marken.push('<span class="marke2 gelb">Steuermann auf der Brücke</span>')
+    if (p.rank) marken.push(`<span class="marke2">Platz ${p.rank}${p.of ? ' von ' + p.of : ''}</span>`)
+    if (p.where === 'hole') marken.push('<span class="marke2">sitzt gerade in der Brigg</span>')
+    if (p.streak > 1) marken.push(`<span class="marke2">${p.streak} Tage an Bord</span>`)
+    const l = p.lage
+    box.innerHTML = `<div class="karte akte">
+      <div class="oben">
+        <div class="schild${p.cell == null ? ' ohne' : ''}"><small>Kabine</small><b>${p.cell != null ? p.cell : '–'}</b></div>
+        <div class="lage">${p.cell != null && l ? `<b>Deck ${l.deck} · ${esc(l.seite)}</b>${l.aussen ? 'Außenkabine mit Bullauge' : 'Innenkabine'}` : p.cell != null ? '<b>Deine Kabine</b>' : '<b>Noch keine Kabine</b>Wer im LIVE mitmacht, bekommt automatisch eine.'}</div>
+      </div>
+      <div class="raum">${l && l.aussen ? '<div class="bullauge"></div>' : ''}<div class="boden"></div><div class="buehne" id="figKabine"></div></div>
+      <div class="wer"><div class="name" style="font-size:${nameGr(p.name)}px">${nameUm(p.name)}</div>${p.nick ? `<div class="nick">${esc(p.nick)}</div>` : ''}</div>
+      <div class="stufe"><div class="zeile"><b>Stufe ${p.level} · ${esc(p.levelName)}</b><span>${p.next ? proz + ' %' : 'ganz oben'}</span></div>
+        <div class="balken"><i style="width:${proz}%"></i></div>
+        ${p.next ? `<div class="zeile" style="margin-top:6px"><span style="white-space:normal">bis Stufe ${p.next.level} · ${esc(p.next.name)}</span></div>` : ''}</div>
+      ${marken.length ? '<div class="marken">' + marken.join('') + '</div>' : ''}
+      <div class="pass"><h3>Reisepass</h3>${p.stempel && p.stempel.length ? '<div class="stempel">' + p.stempel.slice(0, 8).map(s => `<div class="st"><i>${esc(s.flagge)}</i><b${String(s.ziel).length > 8 ? ' class="k"' : ''}>${esc(s.ziel)}</b><small>${esc(tagKurz(s.tag))}</small></div>`).join('') + '</div>' : '<div class="leise" style="font-size:14px">Noch keine Stempel. Jede Reise, bei der du an Bord bist, gibt einen.</div>'}</div>
+      <div class="unten"><button class="knopf gelb voll" id="zumSchrank">${p.q ? 'Zum Kleiderschrank' : 'Kleiderschrank'}</button>
+      ${p.naechsterLook ? `<div class="hinweis" style="text-align:center">Neuer Look ab Stufe ${p.naechsterLook.ab}: ${esc(p.naechsterLook.name)}</div>` : ''}
+      <button class="link" id="anderer">Anderen Namen suchen</button></div></div>`
+    figur($('#figKabine'), p.figur, 5.4, { start: -24, tempo: 14 })
+    $('#zumSchrank').onclick = () => zeige('schrank')
+    if (!p.q) $('#zumSchrank').disabled = true
+    $('#anderer').onclick = () => { S.name = ''; store.del('schiffName'); S.kabine = null; S.schrank = null; S.code = null; zeige('kabine') }
+  }
+
+  async function malStart () {
+    const box = $('#inhalt')
+    const d = S.info && Date.now() - (S.infoAt || 0) < 15000 ? S.info : await ladeInfo().then(x => { S.infoAt = Date.now(); return x })
+    if (d.leer) {
+      box.innerHTML = `<div class="karte leer">${SCHIFF_GROSS}<h2>Das Schiff legt gleich ab</h2><p>Die ersten Häftlinge kommen gerade an Bord. Wer im LIVE mitmacht, bekommt eine eigene Kabine.</p></div>
+        <div class="karte held"><h1>Deine Kabine</h1><p>Schon an Bord? Gib deinen TikTok-Namen ein.</p>${suchForm()}</div>`
+      suchHaken(() => zeige('kabine'))
+      return
+    }
+    const t = d.totals || {}
+    const news = (d.news || []).slice(0, 6)
+    box.innerHTML = `<div class="karte held"><h1>Finde deine Kabine</h1><p>Gib deinen TikTok-Namen ein – dann siehst du deine Kabine, deine Stufe und deinen Look.</p>${suchForm()}</div>
+      <div class="zahlen"><div class="zahl"><b>${t.haeftlinge || 0}</b><span>${t.haeftlinge === 1 ? 'Häftling' : 'Häftlinge'} an Bord</span></div><div class="zahl"><b>${t.mitKabine || 0}</b><span>${t.mitKabine === 1 ? 'Kabine' : 'Kabinen'} bewohnt</span></div></div>
+      ${news.length ? '<div class="karte"><div class="titel">Frisch an Bord</div>' + news.map(x => `<div class="neu"><b>${esc(x.name)}</b> ${x.kind === 'cell' ? 'hat Kabine ' + x.cell + ' bezogen' : 'ist jetzt Stufe ' + x.level + ' · ' + esc(x.levelName)}<small>${zeit(x.t)}</small></div>`).join('') + '</div>' : ''}`
+    suchHaken(() => zeige('kabine'))
+  }
+
+  // ---------------------------------------------------------------- Reiter SCHRANK
+  const GRUND = {
+    aus: 'Umziehen startet bald. Anprobieren geht schon.',
+    langsam: 'Kurz durchatmen – gerade waren es zu viele Versuche. Gleich geht es wieder.',
+    spiel: 'Das Schiff ist gerade nicht auf Sendung. Anprobieren geht – den Code gibt es, wenn das Schiff wieder fährt.',
+    stufe: 'Diese Kleidung hat deine Stufe noch nicht.', name: 'Diesen Namen finden wir nicht an Bord.', wahl: 'Diese Auswahl gibt es nicht.',
+    voll: 'Gerade ziehen sich sehr viele um. Versuch es gleich noch einmal.'
+  }
+  async function malSchrank () {
+    const box = $('#inhalt')
+    if (!S.name) {
+      box.innerHTML = `<div class="karte held"><h1>Kleiderschrank</h1><p>Erst deinen TikTok-Namen eingeben – dann suchst du dir Gesicht und Kleidung aus.</p>${suchForm('Weiter')}</div>`
+      suchHaken(() => zeige('schrank'))
+      return
+    }
+    const d = await hol('/api/schrank?name=' + encodeURIComponent(S.name))
+    if (!d.found) {
+      box.innerHTML = `<div class="karte held"><h1>Kleiderschrank</h1><p>${/\*/.test(S.name) ? 'Mit diesem Namen geht der Kleiderschrank leider nicht.' : 'Diesen Namen finden wir nicht an Bord. Schreib ihn genau so wie bei TikTok.'}</p>${suchForm('Weiter')}</div>`
+      suchHaken(() => zeige('schrank'))
+      return
+    }
+    ping('ansicht')
+    const neuerName = !S.schrank || S.schrank.q !== d.q
+    S.schrank = d
+    if (neuerName || !S.wahl) {
+      S.wahl = { g: d.g, k: d.erlaubt.includes(d.k) ? d.k : d.erlaubt[d.erlaubt.length - 1] }
+      if (par.get('g') && d.gesichter.some(x => x.code === par.get('g'))) S.wahl.g = par.get('g')
+      if (par.get('k') && d.erlaubt.includes(par.get('k'))) S.wahl.k = par.get('k')
+      if (neuerName) { S.code = null; S.status = null }
+    }
+    box.innerHTML = `<div class="karte"><div class="titel zwei"><span>Kleiderschrank · ${nameUm(d.name)}</span></div>
+      <div class="spind"><div class="boden"></div><div class="buehne" id="gross"></div>
+        <button class="dreher l" id="links" aria-label="nach links drehen">◀</button><button class="dreher r" id="rechts" aria-label="nach rechts drehen">▶</button>
+        <button class="zufall" id="zufall">Zufall</button></div>
+      <div class="gruppe"><h3>Gesicht</h3><div class="gesichter" id="gesichter"></div></div>
+      <div class="gruppe"><h3>Kleidung</h3><div class="kleider" id="kleider"></div></div>
+      <div id="codeBox"></div></div>`
+    S.fig = figur($('#gross'), S.wahl.g + S.wahl.k, 7.4, { ziehen: true, start: Number(par.get('dreh')) || -28 })
+    $('#links').onclick = () => S.fig.stoss(-45)
+    $('#rechts').onclick = () => S.fig.stoss(45)
+    $('#zufall').onclick = () => { const g = d.gesichter[Math.floor(Math.random() * d.gesichter.length)].code; const k = d.erlaubt[Math.floor(Math.random() * d.erlaubt.length)]; waehle(g, k, '#zufall') }
+    malWahl(); malCode()
+    if (par.get('zu') === 'code') { const c = $('#codeBox'); if (c) c.scrollIntoView({ block: 'center' }) }
+  }
+  function malWahl (popSel) {
+    const d = S.schrank
+    $('#gesichter').innerHTML = d.gesichter.map(x => `<button class="wahl${x.code === S.wahl.g ? ' an' : ''}" data-g="${x.code}" aria-label="Gesicht ${x.code}">${kopf(x.code + 'k1', 5)}</button>`).join('')
+    $('#kleider').innerHTML = d.kleidung.map(x => {
+      const frei = d.erlaubt.includes(x.code)
+      return `<button class="wahl${x.code === S.wahl.k ? ' an' : ''}${frei ? '' : ' zu'}" data-k="${x.code}"${frei ? '' : ' disabled'}>${mini(S.wahl.g + x.code, 2.6)}${frei ? '' : `<i class="schloss">ab Stufe ${x.ab}</i>`}<span>${esc(x.name)}</span></button>`
+    }).join('')
+    document.querySelectorAll('#gesichter .wahl').forEach(b => { b.onclick = () => waehle(b.dataset.g, S.wahl.k, `#gesichter [data-g="${b.dataset.g}"]`) })
+    document.querySelectorAll('#kleider .wahl:not(.zu)').forEach(b => { b.onclick = () => waehle(S.wahl.g, b.dataset.k, `#kleider [data-k="${b.dataset.k}"]`) })
+    if (popSel) { const e = document.querySelector(popSel); if (e) { e.classList.remove('pop'); void e.offsetWidth; e.classList.add('pop') } }
+  }
+  function waehle (g, k, popSel) {
+    if (g === S.wahl.g && k === S.wahl.k) return
+    S.wahl = { g, k }
+    if (S.code && !(S.code.g === g && S.code.k === k)) { S.code = null; S.status = null }
+    S.fig.bild(g + k); malWahl(popSel && popSel.startsWith('#zufall') ? null : popSel); malCode()
+    const gross = $('#gross'); if (gross) { gross.classList.remove('pop'); void gross.offsetWidth; gross.classList.add('pop') }
+  }
+
+  let uhr = null; let frage = null
+  function stoppUhren () { clearInterval(uhr); clearInterval(frage); uhr = frage = null }
+  function malCode () {
+    const box = $('#codeBox'); if (!box) return
+    const d = S.schrank
+    stoppUhren()
+    const gleich = S.wahl.g === d.g && S.wahl.k === d.k
+    const st = S.status
+    if (S.code && st && st.stand === 'an') {
+      box.innerHTML = `<div class="fertig pop"><b>Angezogen ✓</b><p>Deine Figur trägt jetzt den neuen Look – in deiner Kabine${d.cell != null ? ' ' + d.cell : ''}.</p><button class="knopf grau" id="nochwas">Noch etwas ändern</button></div>`
+      $('#nochwas').onclick = () => { S.code = null; S.status = null; d.g = S.wahl.g; d.k = S.wahl.k; malCode() }
+      return
+    }
+    if (S.code) {
+      const rest = () => { const ms = S.code.bis - Date.now(); if (ms <= 0) return 'abgelaufen'; const m = Math.floor(ms / 60000); const s = Math.floor(ms / 1000) % 60; return `gilt noch ${m}:${String(s).padStart(2, '0')} min` }
+      box.innerHTML = `<div class="code"><small>Schreib das in den LIVE-Chat</small><div class="zeichen">!look <span>${esc(S.code.code)}</span></div>
+        <p>Der Code geht nur mit deinem Konto ${esc(d.name)}.</p><div class="uhr" id="uhr">${rest()}</div>
+        <button class="knopf grau" id="kopie">Kopieren</button>${statusZeile()}</div>`
+      uhr = setInterval(() => {
+        const u = $('#uhr'); if (u) u.textContent = rest()
+        if (S.code && S.code.bis <= Date.now()) { S.status = { stand: 'weg' }; S.code = null; malCode() }
+        const w = $('#warte'); if (w && S.status && S.status.warteBis) { const s = Math.max(0, Math.ceil((S.status.warteBis - Date.now()) / 1000)); w.textContent = s > 0 ? s + ' s' : 'jetzt' }
+      }, 1000)
+      $('#kopie').onclick = async () => { try { await navigator.clipboard.writeText('!look ' + S.code.code); $('#kopie').textContent = 'Kopiert ✓' } catch (_) { $('#kopie').textContent = 'Bitte abtippen' } }
+      frage = setInterval(fragStatus, 3000)
+      return
+    }
+    let text = 'Fertig – Code holen'; let aus = false; let zeile = ''
+    if (!d.an) { text = 'Umziehen startet bald'; aus = true; zeile = '<div class="hinweis">Du kannst schon alles anprobieren. Sobald das Umziehen an Bord startet, gibt es hier deinen Code.</div>' }
+    else if (gleich) { text = 'So siehst du gerade aus'; aus = true }
+    else if (!d.spiel) zeile = `<div class="hinweis">${GRUND.spiel}</div>`
+    if (S.status && S.status.fehlerText) zeile = `<div class="lage2 fehler">${esc(S.status.fehlerText)}</div>`
+    box.innerHTML = `<button class="knopf gelb voll" id="holen"${aus ? ' disabled' : ''}>${text}</button>${zeile}`
+    const h = $('#holen'); if (h && !aus) h.onclick = holCode
+  }
+  function statusZeile () {
+    const st = S.status
+    if (st && st.fehlerText) return `<div class="lage2 fehler"><span>${st.warteBis ? esc(st.fehlerText).replace('%S', '<b id="warte">' + Math.max(0, Math.ceil((st.warteBis - Date.now()) / 1000)) + ' s</b>') : esc(st.fehlerText)}</span></div>`
+    return '<div class="lage2"><span class="dreh"></span><span>Wartet auf deine Nachricht im LIVE-Chat …</span></div>'
+  }
+  async function holCode () {
+    const h = $('#holen'); if (h) { h.disabled = true; h.textContent = 'Einen Moment …' }
+    let r
+    try { r = await hol(`/api/look?name=${encodeURIComponent(S.name)}&g=${S.wahl.g}&k=${S.wahl.k}`) } catch (_) { r = { ok: false, grund: 'spiel' } }
+    if (r.ok) { S.code = { code: r.code, bis: Date.now() + (r.minuten || 30) * 60000, g: S.wahl.g, k: S.wahl.k }; S.status = null } else S.status = { fehlerText: GRUND[r.grund] || GRUND.spiel }
+    malCode()
+    const c = $('#codeBox'); if (c) c.scrollIntoView({ behavior: RUHIG ? 'auto' : 'smooth', block: 'center' })
+  }
+  async function fragStatus () {
+    if (document.hidden || !S.code || S.tab !== 'schrank') return
+    let r
+    try { r = await hol(`/api/look/status?name=${encodeURIComponent(S.name)}&code=${S.code.code}&g=${S.code.g}&k=${S.code.k}`) } catch (_) { r = { stand: 'spiel' } }
+    if (!S.code) return
+    const vorher = JSON.stringify(S.status)
+    if (r.stand === 'an') { S.status = { stand: 'an' }; S.schrank.g = S.code.g; S.schrank.k = S.code.k; if (S.kabine) S.kabine.figur = S.code.g + S.code.k; malCode(); return }
+    if (r.stand === 'fehler') { S.status = { fehlerText: r.grund === 'stufe' ? GRUND.stufe : 'Das hat nicht geklappt. Hol dir einfach einen neuen Code.' }; S.code = null; malCode(); return }
+    if (r.stand === 'weg') { S.status = { fehlerText: 'Der Code gilt nicht mehr – hol dir einfach einen neuen.' }; S.code = null; malCode(); return }
+    if (r.stand === 'spiel') S.status = { fehlerText: 'Funkstille zum Schiff – wir versuchen es weiter …' }
+    else if (r.versuch && r.versuch.grund === 'fremd') S.status = { fehlerText: `Der Code kam von einem anderen Konto. Er gilt nur für ${S.schrank.name} – schreib ihn mit genau diesem Konto.` }
+    else if (r.versuch && r.versuch.grund === 'zu_schnell') S.status = { fehlerText: 'Gerade erst umgezogen – noch %S warten, dann den Code nochmal schreiben.', warteBis: Date.now() + (r.versuch.warteSek || 0) * 1000 }
+    else S.status = null
+    if (JSON.stringify(S.status) !== vorher) { const box = $('#codeBox .code'); if (box) { const alt = box.querySelector('.lage2'); if (alt) alt.outerHTML = statusZeile() } }
+  }
+
+  // ---------------------------------------------------------------- Reiter BORD
+  const PHASE = { fahrt: 'Volle Fahrt voraus', land: 'Land in Sicht!', landgang: 'Landgang', wahl: 'Kurswahl für morgen', anker: 'Vor Anker', hafen: 'Im Hafen', ruht: 'Ruht bis zum LIVE' }
+  async function malBord () {
+    const box = $('#inhalt')
+    const d = await ladeInfo(); S.infoAt = Date.now()
+    const b = d.bord || {}; const r = b.reise
+    let html = ''
+    if (r) {
+      html += `<div class="karte reise"><div class="titel" style="justify-content:center">Reise heute</div><div class="flagge">${esc(r.flagge)}</div><h2>Kurs auf ${esc(r.ziel)}</h2><div class="phase">${esc(PHASE[r.phase] || PHASE.fahrt)}</div>
+        <div class="fahrt"><i style="width:${r.pct}%"></i><em style="left:${Math.max(4, Math.min(96, r.pct))}%">🚢</em><span class="ziel">${esc(r.flagge)}</span></div>
+        <div class="fahrt-text"><span>${r.pct} % geschafft</span><span>${r.pct >= 100 ? 'angekommen' : r.ankunftUhr ? 'Land ca. ' + esc(r.ankunftUhr) + ' Uhr' : ''}</span></div></div>`
+      if (r.wahl && r.wahl.length) html += '<div class="karte"><div class="titel">Wohin morgen?</div>' + r.wahl.map((o, i) => `<div class="opt"><i>${esc(o.flagge)}</i><b>${i + 1} · ${esc(o.ziel)}</b><div class="b2"><span style="width:${o.anteil}%"></span></div></div>`).join('') + '<div class="hinweis">Abgestimmt wird im LIVE-Chat mit 1, 2 oder 3.</div></div>'
+    } else {
+      html += `<div class="karte leer">${SCHIFF_GROSS}<h2>Leinen los mit dem LIVE</h2><p>Jeden Tag fährt das Schiff ein neues Ziel an. Die Reise des Tages startet, sobald das LIVE läuft.</p></div>`
+    }
+    const log = b.log || []
+    if (log.length) html += '<div class="karte"><div class="titel">Mitbringsel an Bord</div>' + log.map(x => `<div class="mit"><i>${esc(x.flagge)}</i><div><b>${esc(x.ziel)}</b><small>${esc(x.mitbringsel || 'Andenken an Bord')}${x.tag ? ' · ' + esc(tagKurz(x.tag)) : ''}</small></div></div>`).join('') + '</div>'
+    const t = b.tafel // (Nachbesserung 05.12.: die jüngste Erbauer-Tafel kommt getrennt – P7 tafeln)
+    if (t && t.namen && t.namen.length) html += `<div class="karte"><div class="titel">Erbauer-Tafel</div><div class="tafel"><h3>${esc(t.ziel)}${t.tag ? ' · ' + esc(tagKurz(t.tag)) : ''}</h3><div class="namen">${t.namen.map(n => `<span>${esc(n)}</span>`).join('')}${t.mehr > 0 ? `<span>+ ${Number(t.mehr) | 0} weitere</span>` : ''}</div></div></div>`
+    if (d.king) html += `<div class="karte"><div class="titel">Auf der Brücke</div><div class="bruecke"><div class="raum2"><div class="buehne" id="figKing"></div></div><div class="daten"><b>${esc(d.king.name)}</b><small>Steuermann · Platz 1</small><small>Stufe ${d.king.level} · ${esc(d.king.levelName)}${d.king.cell != null ? ' · Kabine ' + d.king.cell : ''}</small></div></div></div>`
+    box.innerHTML = html
+    if (d.king) figur($('#figKing'), d.king.figur, 3.9, { start: -20, tempo: 12 })
+  }
+
+  // ---------------------------------------------------------------- Reiter LISTE
+  async function malListe () {
+    const box = $('#inhalt')
+    const [d, info] = await Promise.all([hol('/api/rang?name=' + encodeURIComponent(S.name || '')), S.info && Date.now() - (S.infoAt || 0) < 15000 ? S.info : ladeInfo().then(x => { S.infoAt = Date.now(); return x })])
+    const list = d.list || []
+    if (!list.length) {
+      box.innerHTML = `<div class="karte leer">${SCHIFF_GROSS}<h2>Das Schiff legt gleich ab</h2><p>Die Liste füllt sich mit den ersten Häftlingen an Bord.</p></div>`
+      return
+    }
+    const ich = d.me ? d.me.pos : null
+    const bildEl = x => `<div class="bild">${kopf(x.figur, 6)}${x.bild ? `<img alt="" loading="lazy" data-n="${esc(x.name)}" src="">` : ''}</div>`
+    const pl = (x, k) => x ? `<div class="pl p${k}">${bildEl(x)}<span class="nr">${x.pos}</span><b>${esc(x.name)}</b><small>${x.king ? 'Steuermann' : 'Stufe ' + x.level}</small><div class="sockel"></div></div>` : '<div></div>'
+    const reihe = x => `<div class="reihe${x.pos === ich ? ' ich' : ''}"><div class="nr">${x.pos}</div><div class="kb">${kopf(x.figur, 4.25)}</div><div class="wer2"><b>${esc(x.name)}</b><small>Stufe ${x.level} · ${esc(x.levelName)}</small></div>${x.cell != null ? `<div class="kab">${x.cell}</div>` : ''}</div>`
+    const rest = list.slice(3)
+    const nah = d.me && d.me.near && d.me.near.length ? d.me.near : []
+    const news = (info.news || []).slice(0, 6)
+    box.innerHTML = `<div class="karte"><div class="titel">Rangliste an Bord · ${d.count != null ? d.count : list.length}</div>
+      <div class="podest">${pl(list[1], 2)}${pl(list[0], 1)}${pl(list[2], 3)}</div>
+      ${rest.length ? '<div style="margin-top:14px">' + rest.map(reihe).join('') + '</div>' : ''}
+      ${nah.length ? '<div class="punkte">· · ·</div>' + nah.map(reihe).join('') : ''}</div>
+      ${news.length ? '<div class="karte"><div class="titel">Logbuch</div>' + news.map(x => `<div class="neu"><b>${esc(x.name)}</b> ${x.kind === 'cell' ? 'hat Kabine ' + x.cell + ' bezogen' : 'ist jetzt Stufe ' + x.level + ' · ' + esc(x.levelName)}<small>${zeit(x.t)}</small></div>`).join('') + '</div>' : ''}`
+    box.querySelectorAll('img[data-n]').forEach(img => { img.onerror = () => img.remove(); img.src = API + '/avatar?name=' + encodeURIComponent(img.dataset.n) })
+  }
+
+  // ---------------------------------------------------------------- Start
+  document.querySelectorAll('nav button').forEach(b => { b.onclick = () => zeige(b.dataset.tab) })
+  window.addEventListener('hashchange', () => { const t = location.hash.slice(1); if (TABS.includes(t) && t !== S.tab) zeige(t, { push: false }) })
+  const erst = TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : par.get('schrank') ? 'schrank' : 'kabine'
+  ladeInfo().then(() => { S.infoAt = Date.now() }).catch(() => {})
+  zeige(erst)
+  ping('start')
+  // still aktualisieren: Kopfleiste alle 20 s; Kabine/Liste/Bord neu, wenn sichtbar und kein Code wartet
+  setInterval(() => {
+    if (document.hidden) return
+    ladeInfo().then(() => { S.infoAt = Date.now() }).catch(() => {})
+  }, 20000)
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && S.code && S.tab === 'schrank') fragStatus() })
+})()
+</script>
+</body>
+</html>
