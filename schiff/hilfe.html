@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1724">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self' https://*.trycloudflare.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>So geht's · Knastschiff</title>
+<link rel="icon" href="data:,">
+<!-- KNASTSCHIFF – kurze Hilfe im Gefängnisboot-Look (P8, 05.12.2026). Nichts wird von fremden Servern geladen. Nie Coins/Likes/Geschenke. -->
+<style>
+:root{--gelb:#ffd23d;--gelb2:#e0ae12;--leise:#93a7bc;--linie:rgba(255,255,255,.09);
+  --kopf:"Bahnschrift","Roboto Condensed","Avenir Next Condensed","Arial Narrow",sans-serif-condensed,"Segoe UI",sans-serif;
+  --gross:Impact,"Bahnschrift","Roboto Condensed","Arial Narrow","Arial Black",sans-serif;--schrift:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}
+html{background:#0b1724}
+body{margin:0;color:#e9eff6;font:16px/1.5 var(--schrift);min-height:100vh;background:radial-gradient(120% 60% at 50% -10%,#1d3b5c 0,rgba(29,59,92,0) 60%),linear-gradient(180deg,#0e1d2d 0,#0b1724 420px)}
+.band{height:8px;background:repeating-linear-gradient(135deg,var(--gelb) 0 14px,#111 14px 28px)}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px 48px}
+header{padding:18px 0 10px;line-height:1}
+header small{display:block;font:700 11px/1 var(--kopf);letter-spacing:2.2px;text-transform:uppercase;color:var(--leise);margin-bottom:6px}
+header b{font:400 32px/.95 var(--gross);letter-spacing:1.4px;text-transform:uppercase;color:#fff}
+.karte{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.03));border:1px solid var(--linie);border-radius:18px;padding:16px;margin-top:12px;display:flex;gap:14px;align-items:flex-start}
+.nr{flex:0 0 42px;height:42px;border-radius:12px;display:grid;place-items:center;font:400 24px/1 var(--gross);color:#221a00;background:linear-gradient(180deg,#ffdd55,#f5c21b);box-shadow:0 3px 0 var(--gelb2)}
+h2{margin:0 0 4px;font:700 18px/1.15 var(--kopf);letter-spacing:.8px;text-transform:uppercase}
+p{margin:0;color:#b7c6d6;font-size:15px}
+code{font:700 15px var(--kopf);letter-spacing:1px;background:#0a1420;border:1px solid var(--linie);color:var(--gelb);padding:2px 8px;border-radius:7px;white-space:nowrap}
+a.knopf{display:block;margin-top:22px;text-align:center;text-decoration:none;border-radius:14px;background:linear-gradient(180deg,#ffdd55,#f5c21b);color:#221a00;box-shadow:0 4px 0 var(--gelb2);font:700 15px/1 var(--kopf);letter-spacing:1.6px;text-transform:uppercase;padding:16px}
+</style>
+</head>
+<body>
+<div class="band"></div>
+<div class="wrap">
+  <header><small>Das Gefängnisboot</small><b>So geht's</b></header>
+  <div class="karte"><div class="nr">1</div><div><h2>Komm an Bord</h2><p>Wer im LIVE mitmacht, ist an Bord und bekommt eine eigene Kabine auf dem Knastschiff.</p></div></div>
+  <div class="karte"><div class="nr">2</div><div><h2>Finde deine Kabine</h2><p>Gib unter „Kabine“ deinen TikTok-Namen ein. Du siehst deine Kabinennummer, dein Deck, deine Stufe und deinen Reisepass.</p></div></div>
+  <div class="karte"><div class="nr">3</div><div><h2>Zieh dich um</h2><p>Im „Schrank“ probierst du Gesicht und Kleidung an. Dann bekommst du einen Code, zum Beispiel <code>!look 4821</code>. Schreib ihn im LIVE-Chat – kurz danach trägt deine Figur in der Kabine den neuen Look. Der Code gilt 30 Minuten und nur für dein eigenes Konto.</p></div></div>
+  <div class="karte"><div class="nr">4</div><div><h2>Neue Looks</h2><p>Mit höheren Stufen kommt neue Kleidung dazu – vom Ringelshirt bis zum Kapitän.</p></div></div>
+  <div class="karte"><div class="nr">5</div><div><h2>Bord &amp; Liste</h2><p>Unter „Bord“ siehst du die Reise des Tages und was die Crew schon an Bord geholt hat. Unter „Liste“ siehst du die Rangliste an Bord und deinen eigenen Platz.</p></div></div>
+  <a class="knopf" href="./">Zu meiner Kabine</a>
+</div>
+<script>
+(() => { if (location.protocol === 'file:') return
+  const api = /github\.io$/.test(location.hostname) ? fetch('adresse.json', { cache: 'no-store' }).then(r => r.json()).then(j => j.api || '').catch(() => '') : Promise.resolve('')
+  api.then(a => fetch(a + '/ping?seite=hilfe', { cache: 'no-store', credentials: 'omit', keepalive: true })).catch(() => {}) })()
+</script>
+</body>
+</html>
