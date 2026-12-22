@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>JAIL KING – Find your cell</title>
+<title>CellMate4Life – Find your cell</title>
 <meta name="description" content="The jail from the TikTok LIVE: type your TikTok name and see your cell, your level and your rank. Leaderboard, floors, levels and every chat word.">
 <meta name="theme-color" content="#0a0b0f">
 <meta property="og:type" content="website">
-<meta property="og:title" content="JAIL KING – Where's your cell?">
+<meta property="og:title" content="CellMate4Life – Where's your cell?">
 <meta property="og:description" content="Type your TikTok name and see your cell in the jail from the LIVE.">
-<meta property="og:image" content="https://gitterkoenig.github.io/jailking/img/vorschau.jpg">
+<meta property="og:image" content="https://gitterkoenig.github.io/cellmate4life/img/vorschau.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self' https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0b0f'/%3E%3Cpath d='M12 44 8 18l14 12 10-16 10 16 14-12-4 26z' fill='%23f5c542'/%3E%3C/svg%3E">
@@ -255,7 +255,7 @@ footer a{color:var(--mu)}
 
 <header>
   <div class="wrap">
-    <a class="logo" href="#start" data-go="start" aria-label="JAIL KING – Home"><svg><use href="#i-krone" style="color:var(--gold)"/></svg><span>JAIL <span class="gold">KING</span></span></a>
+    <a class="logo" href="#start" data-go="start" aria-label="CellMate4Life – Home"><svg><use href="#i-krone" style="color:var(--gold)"/></svg><span>CellMate<span class="gold">4Life</span></span></a>
     <a id="livepill" class="pill" href="https://www.tiktok.com/@cellmate4life/live" target="_blank" rel="noopener"><span class="dot"></span><span>LIVE</span></a>
   </div>
 </header>
@@ -332,7 +332,7 @@ footer a{color:var(--mu)}
   <!-- ============ HELP ============ -->
   <div data-view="hilfe" class="hidden">
     <section class="block" style="margin-top:22px">
-      <h2 style="margin-bottom:12px">How JAIL KING works</h2>
+      <h2 style="margin-bottom:12px">How CellMate4Life works</h2>
       <div class="karte hilfe-k">
         <h3>How to get a cell</h3>
         <ol class="schritte">
@@ -363,7 +363,7 @@ footer a{color:var(--mu)}
       </div>
       <div class="karte hilfe-k">
         <h3>The King, the hole and the alarm</h3>
-        <p>Whoever has the most XP sits on the throne as the <b>Jail King</b>. Pass them and you take the throne – the old king spends a moment in the hole. About every quarter of an hour the breakout alarm goes off: type <code>escape</code> and you're in on it.</p>
+        <p>Whoever has the most XP sits on the throne as the <b>Block King</b>. Pass them and you take the throne – the old king spends a moment in the hole. About every quarter of an hour the breakout alarm goes off: type <code>escape</code> and you're in on it.</p>
       </div>
       <div class="karte hilfe-k" id="superfans-hilfe">
         <h3><svg width="18" height="18" style="color:var(--gold);vertical-align:-3px"><use href="#i-krone"/></svg> What Superfans get</h3>
@@ -387,7 +387,7 @@ footer a{color:var(--mu)}
   </div>
 
   <footer>
-    <div>JAIL KING · LIVE on TikTok <a href="https://www.tiktok.com/@cellmate4life" target="_blank" rel="noopener">@cellmate4life</a></div>
+    <div>CellMate4Life · LIVE on TikTok <a href="https://www.tiktok.com/@cellmate4life" target="_blank" rel="noopener">@cellmate4life</a></div>
     <div id="fuss-stand"></div>
   </footer>
 </main>
@@ -485,7 +485,7 @@ function zeigeAkte (p, still) {
   const naechste = max ? null : L[st]
   const tags = []
   if (p.no) tags.push(p.f & F.SCHLAEFT ? '<span class="tag zz"><span class="dot"></span>asleep · away for a while</span>' : '<span class="tag"><span class="dot"></span>Visible in the game</span>')
-  if (p.f & F.THRON) tags.push('<span class="tag" style="color:var(--gold)">👑 Jail King</span>')
+  if (p.f & F.THRON) tags.push('<span class="tag" style="color:var(--gold)">👑 Block King</span>')
   if (p.f & F.LOCH) tags.push('<span class="tag">⛓️ In the hole</span>')
   if (sf) tags.push('<span class="tag" style="color:var(--gold)">★ Superfan</span>')
   const chips = []
@@ -554,12 +554,12 @@ function alles () {
 
   const k = D.koenig
   $('#koenig-block').innerHTML = k ? `<div class="koenig"><svg class="krone"><use href="#i-krone"/></svg>
-    <div class="eyebrow" style="margin-top:4px">The Jail King</div>
+    <div class="eyebrow" style="margin-top:4px">The Block King</div>
     <button class="k-name" type="button" data-name="${esc(k[0])}" style="display:block;max-width:100%">@${esc(k[0])}</button>
     <div class="k-meta">${lv(k[1])}<span class="zno">Level ${k[1]} · ${esc(D.stufen[k[1] - 1][0])}</span>${zno(k[2])}</div>
     ${D.tag && D.tag[0] !== k[0] ? `<p class="mu" style="margin-top:12px;font-size:14px">King of the Day: <button type="button" data-name="${esc(D.tag[0])}" style="font-weight:800;color:var(--tx)">@${esc(D.tag[0])}</button></p>` : ''}
     ${D.ruhm.some(r => r[0] !== k[0]) ? `<div class="ruhm">Previously on the throne: ${D.ruhm.filter(r => r[0] !== k[0]).slice(0, 4).map(r => `<span class="chip">@${esc(r[0])}</span>`).join('')}</div>` : ''}</div>`
-    : `<div class="koenig"><svg class="krone"><use href="#i-krone"/></svg><div class="eyebrow" style="margin-top:4px">The Jail King</div><div class="k-name">The throne is empty</div><p class="mu" style="margin-top:8px;font-size:14px">The inmate with the most XP sits here.</p></div>`
+    : `<div class="koenig"><svg class="krone"><use href="#i-krone"/></svg><div class="eyebrow" style="margin-top:4px">The Block King</div><div class="k-name">The throne is empty</div><p class="mu" style="margin-top:8px;font-size:14px">The inmate with the most XP sits here.</p></div>`
 
   $('#sf-block').innerHTML = D.sf.length ? `<div class="kopfzeile"><h2><span class="gold">Superfans</span></h2><button type="button" data-go="hilfe" data-ziel="superfans-hilfe">What's that?</button></div>
     <div class="sfwand">${D.sf.map(s => `<button class="sfk" type="button" data-name="${esc(s[0])}"><svg><use href="#i-krone"/></svg><div class="nm">@${esc(s[0])}</div><div class="chips">${lv(s[1])}${zno(s[2])}</div></button>`).join('')}</div>` : ''
@@ -631,7 +631,7 @@ async function teilen (p) {
   c.fillStyle = '#0a0b0f'; c.fillRect(0, 0, W, H)
   const glow = c.createRadialGradient(W / 2, 0, 50, W / 2, 0, 900); glow.addColorStop(0, 'rgba(245,197,66,.28)'); glow.addColorStop(1, 'rgba(245,197,66,0)'); c.fillStyle = glow; c.fillRect(0, 0, W, H)
   const sys = 'system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif'
-  c.textAlign = 'center'; c.fillStyle = gold; c.font = `900 54px ${sys}`; c.fillText('MY CELL IN JAIL KING', W / 2, 118)
+  c.textAlign = 'center'; c.fillStyle = gold; c.font = `900 54px ${sys}`; c.fillText('MY CELL IN CellMate4Life', W / 2, 118)
   try {
     const img = await bild(`img/stufe-${p.st}.jpg`); const iw = 960; const ih = Math.round(iw * 375 / 622); const ix = 60; const iy = 170
     c.save(); rrect(c, ix, iy, iw, ih, 36); c.clip(); c.drawImage(img, ix, iy, iw, ih); c.restore()
@@ -647,7 +647,7 @@ async function teilen (p) {
   c.fillStyle = '#9aa1ad'; c.font = `600 36px ${sys}`; c.fillText('Find your cell: ' + location.host, W / 2, H - 70)
   const blob = await new Promise(r => cv.toBlob(r, 'image/jpeg', .9))
   const datei = new File([blob], `cell-${p.no || 'jailking'}.jpg`, { type: 'image/jpeg' })
-  const text = p.no ? `I'm in cell ${p.no} in JAIL KING – level ${p.st}. Where's your cell?` : 'Where\'s your cell in JAIL KING?'
+  const text = p.no ? `I'm in cell ${p.no} in CellMate4Life – level ${p.st}. Where's your cell?` : 'Where\'s your cell in CellMate4Life?'
   try { if (navigator.canShare && navigator.canShare({ files: [datei] })) { await navigator.share({ files: [datei], text, url: location.origin + location.pathname + '?name=' + encodeURIComponent(p.name) }); return } } catch (e) { if (e && e.name === 'AbortError') return }
   const url = URL.createObjectURL(blob); const m = document.createElement('div'); m.className = 'modal'
   m.innerHTML = `<div><img src="${url}" alt="Your cell picture"><p>Press and hold the picture to save it.</p><a class="btn btn-gold" href="${url}" download="${datei.name}">Save picture</a> <button class="btn btn-ghost" type="button">Close</button></div>`
